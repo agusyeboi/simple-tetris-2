@@ -29,5 +29,5 @@ export class SetMatrixBlocksAction implements IAction {
 }
 
 export type MatrixActionsUnion =
-  SetMatrixBlocksAction |
-  InitializeMatrixAction;
+  InitializeMatrixAction |
+  SetMatrixBlocksAction;

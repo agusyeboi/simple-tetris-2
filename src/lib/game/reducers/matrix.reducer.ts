@@ -32,7 +32,8 @@ export const matrixReducer: Reducer<IMatrix> = (
   action: fromMatrixActions.MatrixActionsUnion
 ): IMatrix => {
   const reducerMap: IReducerMap<IMatrix> = {
-    [fromMatrixActions.INITIALIZE_MATRIX_ACTION]: initializeMatrix
+    [fromMatrixActions.INITIALIZE_MATRIX_ACTION]: initializeMatrix,
+    [fromMatrixActions.SET_MATRIX_BLOCKS_ACTION]: setMatrixBlocks
   };
   const reducer = reducerMap[action.type];
 

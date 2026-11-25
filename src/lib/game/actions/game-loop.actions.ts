@@ -135,7 +135,10 @@ export class TimeTickAction implements IThunkAction<Store> {
       }
     }
 
-    const emptyCells = new Array(linesCleared * sizeX).fill(0);
+    const emptyCells: number[] = [];
+    for (let i = 0; i < linesCleared * sizeX; i++) {
+      emptyCells.push(0);
+    }
     const newBlocks = emptyCells.concat(...remainingRows);
     const lineBonus = [0, 100, 300, 500, 800][linesCleared] || (linesCleared * 200);
     const points = 10 + (lineBonus * state.game.level);
