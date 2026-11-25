@@ -20,6 +20,13 @@ const initializeMatrix = (state: IMatrix, action: fromMatrixActions.InitializeMa
   };
 };
 
+const setMatrixBlocks = (state: IMatrix, action: fromMatrixActions.SetMatrixBlocksAction): IMatrix => {
+  return {
+    ...state,
+    blocks: action.payload.blocks
+  };
+};
+
 export const matrixReducer: Reducer<IMatrix> = (
   state: IMatrix = initialMatrix,
   action: fromMatrixActions.MatrixActionsUnion
