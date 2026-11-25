@@ -1,10 +1,11 @@
 // Copyright (c) 2018 Robert Rypuła - https://github.com/robertrypula
 
-import { TETRIMINO_LIST } from '../constants';
-import { isNotCollidingSelector } from '../selectors/game.selectors';
 import { IThunkAction } from '../simple-redux';
 import { Store } from '../store';
 import { getRandomInt } from '../utilities';
+import { AUTO_MOVE_DOWN_TIME_STEPS, TETRIMINO_LIST } from '../constants';
+import { isNotCollidingSelector, matrixBlocksToRenderSelector } from '../selectors/game.selectors';
+import * as fromMatrixActions from './matrix.actions';
 import * as fromGameActions from './game.actions';
 import * as fromTetriminoActions from './tetrimino.actions';
 
@@ -104,13 +105,48 @@ export class TimeTickAction implements IThunkAction<Store> {
       if (isNotCollidingSelector(0, 1)(store.getState())) {
         store.dispatch(new fromTetriminoActions.AutoMoveDownAction({ timeStep }));
       } else {
-        store.dispatch(new StartNewGameAction({ timeStep })); // TODO attach to matrix in 1.4.x
+        this.lockPieceAndUpdateScore(store, timeStep);
       }
     }
   }
 
   protected isTimeToAutoMoveDown(store: Store, timeStep: number): boolean {
-    return timeStep >= store.getState().tetrimino.autoMoveDownAt;
+    const { level } = store.getState().game;
+    const speedReduction = Math.min(AUTO_MOVE_DOWN_TIME_STEPS - 2, (level - 1) * 2);
+
+    return timeStep >= (store.getState().tetrimino.autoMoveDownAt - speedReduction);
+  }
+
+  protected lockPieceAndUpdateScore(store: Store, timeStep: number): void {
+    const state = store.getState();
+    const { sizeX, sizeY } = state.matrix;
+    const mergedBlocks = matrixBlocksToRenderSelector(state);
+    const remainingRows: number[][] = [];
+    let linesCleared = 0;
+
+    for (let y = 0; y < sizeY; y++) {
+      const row = mergedBlocks.slice(y * sizeX, (y + 1) * sizeX);
+      const isFull = row.every((cell) => cell !== 0);
+
+      if (isFull) {
+        linesCleared++;
+      } else {
+        remainingRows.push(row);
+      }
+    }
+
+    const emptyCells = new Array(linesCleared * sizeX).fill(0);
+    const newBlocks = emptyCells.concat(...remainingRows);
+    const lineBonus = [0, 100, 300, 500, 800][linesCleared] || (linesCleared * 200);
+    const points = 10 + (lineBonus * state.game.level);
+
+    store.dispatch(new fromMatrixActions.SetMatrixBlocksAction({ blocks: newBlocks }));
+    store.dispatch(new fromGameActions.AddScoreAction({ points, linesCleared }));
+    store.dispatch(new fromTetriminoActions.CreateNewAction({
+      index: getRandomInt(0, TETRIMINO_LIST.length - 1),
+      matrixSizeX: sizeX,
+      timeStep
+    }));
   }
 }
 
