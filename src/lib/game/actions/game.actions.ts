@@ -17,6 +17,7 @@ export class SetStartedAtAction implements IAction {
   ) { }
 }
 
+// funcionamiento de acumulacion de puntos
 export class AddScoreAction implements IAction {
   public readonly type = ADD_SCORE_ACTION;
 

@@ -11,6 +11,7 @@ const setStartedAt = (state: IGame, action: fromGameActions.SetStartedAtAction):
   };
 };
 
+//añadir puntos y subir nivel al eliminar lineas
 const addScore = (state: IGame, action: fromGameActions.AddScoreAction): IGame => {
   const newLines = state.lines + action.payload.linesCleared;
   const newLevel = Math.floor(newLines / 2) + 1; // Sube de nivel cada 2 líneas para notarlo rápido en la demo

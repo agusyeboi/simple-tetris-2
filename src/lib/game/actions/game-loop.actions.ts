@@ -117,6 +117,7 @@ export class TimeTickAction implements IThunkAction<Store> {
     return timeStep >= (store.getState().tetrimino.autoMoveDownAt - speedReduction);
   }
 
+  //función que reemplaza el reinicio; se fusiona la pieza con la matriz, detecta lineas y 
   protected lockPieceAndUpdateScore(store: Store, timeStep: number): void {
     const state = store.getState();
     const { sizeX, sizeY } = state.matrix;

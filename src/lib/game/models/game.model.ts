@@ -1,5 +1,6 @@
 // Copyright (c) 2018 Robert Rypuła - https://github.com/robertrypula
 
+// añadido las propiedades lines y level para manejar la progresión de niveles y puntuaje
 export interface IGame {
   startedAt: number;
   score: number;

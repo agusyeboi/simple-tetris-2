@@ -23,6 +23,7 @@ const padLine = (text: string, width: number): string => {
   return text + new Array(width - text.length + 1).join(' ');
 };
 
+//visuaización de pantalla frontal de puntuación, lineas y nivel actual
 const renderMatrix = (
   blocks: number[],
   sizeX: number,
